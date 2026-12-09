@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL import Image, ImageOps
 from ultralytics import YOLO
 
 ROOT = Path(__file__).parent
@@ -50,8 +50,9 @@ if uploaded is not None:
         image = Image.open(uploaded)
         image = ImageOps.exif_transpose(image).convert("RGB")
         image_name = Path(uploaded.name).stem
-    except (UnidentifiedImageError, OSError):
+    except Exception:  # broken or fake image files
         st.error("This file could not be read as an image. Please upload a JPG or PNG file.")
+        st.stop()
 elif sample_name != "-":
     image = Image.open(SAMPLES / sample_name).convert("RGB")
     image_name = Path(sample_name).stem
