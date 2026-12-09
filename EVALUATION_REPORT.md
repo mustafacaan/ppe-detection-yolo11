@@ -79,8 +79,8 @@ settings (confidence 0.25, NMS IoU 0.7). None of these images were used for trai
 
 The people on the street (7) wear no PPE, so the `no_*` boxes there are mostly correct. Wrong inputs are handled
 too: a `.txt` file is rejected by the uploader, a broken `.jpg` gives a "could not be read" message and a
-10×10 px image gives a "too small" message. On the free CPU server one image takes about 50–130 ms (the very
-first request is slower because the model is loaded). Screenshots are in `screenshots/`.
+10×10 px image gives a "too small" message. On the free CPU server one image takes about 50–130 ms (the model is
+warmed up once when the app starts, so the first image is not slower). Screenshots are in `screenshots/`.
 
 ## 6. Limitations
 
