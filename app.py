@@ -39,9 +39,11 @@ with st.sidebar:
 
 uploaded = st.file_uploader("Upload an image (JPG, JPEG or PNG)", type=["jpg", "jpeg", "png"])
 sample_files = sorted(SAMPLES.glob("*.jpg"))
+has_upload = uploaded is not None
 sample_name = st.selectbox(
     "...or pick one of the test images (held-out, never used for training)",
-    ["-"] + [p.name for p in sample_files],
+    ["-"] if has_upload else ["-"] + [p.name for p in sample_files],
+    disabled=has_upload,  # the uploaded file is used; remove it to pick a test image
 )
 
 image, image_name = None, None
@@ -50,12 +52,14 @@ if uploaded is not None:
         image = Image.open(uploaded)
         image = ImageOps.exif_transpose(image).convert("RGB")
         image_name = Path(uploaded.name).stem
+        image_label = f"Uploaded file: {uploaded.name}"
     except Exception:  # broken or fake image files
         st.error("This file could not be read as an image. Please upload a JPG or PNG file.")
         st.stop()
 elif sample_name != "-":
     image = Image.open(SAMPLES / sample_name).convert("RGB")
     image_name = Path(sample_name).stem
+    image_label = f"Test image: {sample_name}"
 
 if image is None:
     st.info("Upload an image or choose a test image to start.")
@@ -75,7 +79,7 @@ n_objects = len(result.boxes)
 col1, col2 = st.columns(2)
 with col1:
     st.subheader("Original image")
-    st.image(image, width="stretch")
+    st.image(image, width="stretch", caption=image_label)
 with col2:
     st.subheader("Detected objects")
     st.image(annotated, width="stretch")
