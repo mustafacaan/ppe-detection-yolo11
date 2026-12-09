@@ -1,0 +1,8 @@
+datasets/
+runs/
+yolo11n.pt
+yolo26n.pt
+*.cache
+__pycache__/
+.ipynb_checkpoints/
+ppe_split.yaml

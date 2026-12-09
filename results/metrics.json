@@ -1,0 +1,42 @@
+{
+  "dataset": "Ultralytics Construction-PPE (CC BY 4.0)",
+  "split": {
+    "train": 700,
+    "val": 200,
+    "test": 100
+  },
+  "pretrained_model": "yolo11n.pt (COCO, Ultralytics)",
+  "train_config": {
+    "epochs": 30,
+    "imgsz": 640,
+    "batch": 8,
+    "seed": 42,
+    "cache": "ram",
+    "workers": 4,
+    "name": "PPE_Detection",
+    "exist_ok": true,
+    "plots": true
+  },
+  "training_minutes": 11.8,
+  "best_epoch": 29,
+  "val": {
+    "precision": 0.8298,
+    "recall": 0.6937,
+    "F1": 0.7557,
+    "mAP@0.5": 0.7477,
+    "mAP@0.5:0.95": 0.5257,
+    "inference ms/img": 5.4262
+  },
+  "test": {
+    "precision": 0.8509,
+    "recall": 0.6595,
+    "F1": 0.7431,
+    "mAP@0.5": 0.7227,
+    "mAP@0.5:0.95": 0.5185,
+    "inference ms/img": 6.8674
+  },
+  "inference_ms_per_image": {
+    "gpu_total": 34.3,
+    "cpu_total": 53.4
+  }
+}
