@@ -63,6 +63,9 @@ Fine-tuned model on 10 unseen test images:
 ![test predictions](results/test_predictions.png)
 
 More plots are in [`results/`](results) (class distribution, ground-truth samples, pretrained vs fine-tuned).
+The training settings (`args.yaml`), the loss and metric values per epoch (`results.csv`), the PR curve and the
+confusion matrix are in [`results/training/`](results/training). The full evaluation is in
+[`EVALUATION_REPORT.md`](EVALUATION_REPORT.md).
 
 ## Web app
 
@@ -75,10 +78,14 @@ More plots are in [`results/`](results) (class distribution, ground-truth sample
 5. shows the total number of detected objects, a table of all detections and the count per class
 6. the result image can be downloaded as PNG
 
-There is also a confidence slider, a warning when missing-PPE classes (`no_helmet`, `no_vest`, ...) are found,
+There are also confidence and NMS IoU sliders, a warning when missing-PPE classes (`no_helmet`, `no_vest`, ...) are found,
 and a warning when no person is detected (the model only knows construction-site photos).
 
-Screenshots of the deployed app are in [`screenshots/`](screenshots).
+Screenshots of the deployed app (more in [`screenshots/`](screenshots)):
+
+![deployed app with a test image](screenshots/01_test_image_detection.png)
+
+![detections table, missing PPE warning and download button](screenshots/02_detections_table_and_download.png)
 
 ## How to run
 

@@ -60,10 +60,27 @@ After fine-tuning it finds all 12 classes and also finds more of the people.
 
 ## 5. Unseen images and the deployed app
 
-- The notebook shows the fine-tuned model on 10 test images (`results/test_predictions.png`).
-- The deployed app (https://ppe-detection-mcan.streamlit.app) was tested with test images that were not used
-  for training, with an uploaded image and with unrelated images (screenshots in `screenshots/`).
-  For images without people (for example a chart or a plain image) the model finds nothing and the app shows a warning.
+The notebook shows the fine-tuned model on 10 test images (`results/test_predictions.png`).
+
+I also tested the deployed app (https://ppe-detection-mcan.streamlit.app) in the browser, with the default
+settings (confidence 0.25, NMS IoU 0.7). None of these images were used for training or model selection.
+
+| # | input | how | objects | persons | missing PPE shown |
+|---|---|---|---|---|---|
+| 1 | test_01.jpg | test image list | 26 | 5 | no_gloves × 3 |
+| 2 | test_02.jpg | test image list | 17 | 3 | none |
+| 3 | test_04.jpg | test image list | 19 | 3 | no_gloves × 5, no_boots × 1 |
+| 4 | test_05.jpg | test image list | 8 | 1 | no_gloves × 2, no_goggle × 2, no_vest × 1 |
+| 5 | test_06.jpg | file upload | 14 | 5 | none |
+| 6 | test_08.jpg | file upload | 9 | 2 | none |
+| 7 | street photo with a bus (`bus.jpg` from the Ultralytics repo) | file upload | 18 | 4 | no_helmet × 4, no_boots × 4, no_vest × 2, no_gloves × 2 |
+| 8 | chest X-ray | file upload | 0 | 0 | "No person was detected" warning |
+| 9 | bar chart (PNG) | file upload | 0 | 0 | "No person was detected" warning |
+
+The people on the street (7) wear no PPE, so the `no_*` boxes there are mostly correct. Wrong inputs are handled
+too: a `.txt` file is rejected by the uploader, a broken `.jpg` gives a "could not be read" message and a
+10×10 px image gives a "too small" message. On the free CPU server one image takes about 50–130 ms (the very
+first request is slower because the model is loaded). Screenshots are in `screenshots/`.
 
 ## 6. Limitations
 
