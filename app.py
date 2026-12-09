@@ -26,7 +26,9 @@ st.markdown(
 
 @st.cache_resource
 def load_model():
-    return YOLO(str(WEIGHTS))
+    yolo = YOLO(str(WEIGHTS))
+    yolo.predict(Image.new("RGB", (640, 640)), imgsz=640, verbose=False)  # warm-up, so the first real image is not slow
+    return yolo
 
 
 model = load_model()
