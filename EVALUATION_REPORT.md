@@ -74,8 +74,7 @@ settings (confidence 0.25, NMS IoU 0.7). None of these images were used for trai
 | 5 | test_06.jpg | file upload | 14 | 5 | none |
 | 6 | test_08.jpg | file upload | 9 | 2 | none |
 | 7 | street photo with a bus (`bus.jpg` from the Ultralytics repo) | file upload | 18 | 4 | no_helmet × 4, no_boots × 4, no_vest × 2, no_gloves × 2 |
-| 8 | chest X-ray | file upload | 0 | 0 | "No person was detected" warning |
-| 9 | bar chart (PNG) | file upload | 0 | 0 | "No person was detected" warning |
+| 8 | bar chart from this project (`class_distribution.png`) | file upload | 0 | 0 | "No person was detected" warning |
 
 The people on the street (7) wear no PPE, so the `no_*` boxes there are mostly correct. Wrong inputs are handled
 too: a `.txt` file is rejected by the uploader, a broken `.jpg` gives a "could not be read" message and a
