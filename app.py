@@ -13,6 +13,15 @@ WEIGHTS = ROOT / "weights" / "best.pt"  # fine-tuned model, not the original yol
 SAMPLES = ROOT / "samples"
 
 st.set_page_config(page_title="PPE Detection – YOLO11n", page_icon="🦺", layout="wide")
+# hide the Streamlit menu (theme, print, screencast) and the toolbar icons, they are not needed here
+st.markdown(
+    """<style>
+    [data-testid="stMainMenu"], [data-testid="stToolbarActions"],
+    [data-testid="stStatusWidget"], [data-testid="stAppDeployButton"],
+    [data-testid="stDecoration"] {display: none !important;}
+    </style>""",
+    unsafe_allow_html=True,
+)
 
 
 @st.cache_resource
@@ -23,7 +32,7 @@ def load_model():
 model = load_model()
 CLASS_NAMES = [model.names[i] for i in range(len(model.names))]
 
-st.title("🦺 Construction PPE Detection")
+st.title("🦺 Construction PPE Detection", anchor=False)
 st.write(
     "Upload a photo from a construction site. A YOLO11n model fine-tuned on the "
     "Ultralytics Construction-PPE dataset finds workers and their protective equipment "
@@ -31,7 +40,7 @@ st.write(
 )
 
 with st.sidebar:
-    st.header("Settings")
+    st.header("Settings", anchor=False)
     conf = st.slider("Confidence threshold", 0.05, 0.95, 0.25, 0.05,
                      help="Boxes with a lower confidence are not shown.")
     iou = st.slider("NMS IoU threshold", 0.30, 0.90, 0.70, 0.05,
@@ -78,10 +87,10 @@ n_objects = len(result.boxes)
 
 col1, col2 = st.columns(2)
 with col1:
-    st.subheader("Original image")
+    st.subheader("Original image", anchor=False)
     st.image(image, width="stretch", caption=image_label)
 with col2:
-    st.subheader("Detected objects")
+    st.subheader("Detected objects", anchor=False)
     st.image(annotated, width="stretch")
 
 m1, m2, m3 = st.columns(3)
@@ -98,10 +107,10 @@ if n_objects:
 
     left, right = st.columns([2, 1])
     with left:
-        st.subheader("Detections (label, confidence, box in pixels)")
+        st.subheader("Detections (label, confidence, box in pixels)", anchor=False)
         st.dataframe(table, width="stretch", height=300)
     with right:
-        st.subheader("Count per class")
+        st.subheader("Count per class", anchor=False)
         st.dataframe(table["label"].value_counts().rename("count"), width="stretch")
 
     missing = table[table["label"].str.startswith("no_")]["label"].value_counts()

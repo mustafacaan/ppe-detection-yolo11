@@ -1,0 +1,6 @@
+[client]
+# viewers only need the app itself, not the developer menu
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
