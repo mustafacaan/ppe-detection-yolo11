@@ -7,6 +7,7 @@ dataset and used in a **Streamlit** web app that finds workers and their protect
 
 - **Live app:** https://ppe-detection-mcan.streamlit.app
 - **Notebook:** [`ppe_yolo11n_finetuning.ipynb`](ppe_yolo11n_finetuning.ipynb) (dataset exploration, pretrained model, fine-tuning, evaluation)
+- **Evaluation report:** [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md)
 - **Fine-tuned weights:** [`weights/best.pt`](weights/best.pt) (about 5 MB, used by the app)
 
 ## Dataset

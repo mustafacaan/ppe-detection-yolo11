@@ -36,13 +36,6 @@ with st.sidebar:
                      help="Boxes with a lower confidence are not shown.")
     iou = st.slider("NMS IoU threshold", 0.30, 0.90, 0.70, 0.05,
                     help="Overlapping boxes of the same class above this IoU are merged.")
-    st.header("Classes")
-    st.write(", ".join(CLASS_NAMES))
-    st.header("About")
-    st.write(
-        "Model: YOLO11n (pretrained on COCO by Ultralytics), fine-tuned for 30 epochs at 640 px "
-        "on Construction-PPE (CC BY 4.0). Deep Learning L4 – Lab Assignment 2, Mustafa Can."
-    )
 
 uploaded = st.file_uploader("Upload an image (JPG, JPEG or PNG)", type=["jpg", "jpeg", "png"])
 sample_files = sorted(SAMPLES.glob("*.jpg"))
